@@ -1,0 +1,110 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    padding: 30px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #1e1e2f;
+}
+
+.booking-filter-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-filter-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.required {
+    color: red;
+}
+
+.booking-filter-form input,
+.booking-filter-form select {
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.form-actions {
+    grid-column: span 2;
+    text-align: right;
+}
+
+.booking-filter-form button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.booking-filter-form button:hover {
+    background-color: #0056b3;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.booking-table thead {
+    background-color: #007bff;
+    color: white;
+}
+
+.booking-table th,
+.booking-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 14px;
+}
+
+.booking-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.no-bookings {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+}
+
+.status-legend {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.status-icon.approved {
+    color: green;
+    font-weight: bold;
+    margin-right: 5px;
+}

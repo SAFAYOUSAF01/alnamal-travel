@@ -1,0 +1,131 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Daily Sale Report{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 20px; font-weight: bold; font-size: 28px; font-family: 'Segoe UI', sans-serif; color: #2c3e50;">
+    Daily Sale Report ({{ selected_manager|default:"All" }})
+</h1>
+
+<form method="get" style="margin-bottom: 30px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; max-width: 900px; margin-left: auto; margin-right: auto;">
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>From Date:</strong></label>
+        <input type="date" name="from_date" value="{{ from_date }}" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>To Date:</strong></label>
+        <input type="date" name="to_date" value="{{ to_date }}" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>Key Account Manager:</strong></label>
+        <select name="key_account_manager" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+            <option value="">Select All</option>
+            {% for m in managers %}
+                <option value="{{ m }}" {% if m == selected_manager %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>Sales Type:</strong></label>
+        <select name="sales_type" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+            <option value="">Select All</option>
+            {% for t in service_types %}
+                <option value="{{ t }}" {% if t in selected_types %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>Customer:</strong></label>
+        <select name="customer" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+            <option value="all">Select All</option>
+            {% for c in customers %}
+                <option value="{{ c }}" {% if c == agent %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>Supplier:</strong></label>
+        <select name="supplier" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+            <option value="">Select All</option>
+            {% for s in suppliers %}
+                <option value="{{ s.id }}" {% if s.id|stringformat:"s" == supplier %}selected{% endif %}>{{ s.supplier_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search ..." style="padding: 7px; border: 1px solid #ccc; border-radius: 6px; width: 180px;">
+        <button type="submit" class="default" style="padding: 10px 18px; border: none; border-radius: 6px; background-color: #f0f0f0; color: #333; font-weight: 600;">Filter</button>
+        <button type="submit" name="pdf" value="1" class="default" style="padding: 10px 18px; border: none; border-radius: 6px; background-color:#920c0c; color: white; font-weight: 600;">Export PDF</button>
+        <button type="submit" name="excel" value="1" class="default" style="padding: 10px 18px; border: none; border-radius: 6px; background-color: #0b5c3f; color: white; font-weight: 600;">Export Excel</button>
+    </div>
+</form>
+
+<hr>
+
+{% if qs %}
+    <h3 style="margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center;">Sale Report</h3>
+    <table class="adminlist" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+        <thead>
+            <tr style="background-color: #2c3e50; color: white;">
+                <th style="padding: 8px;">S.No</th>
+                <th style="padding: 8px;">Date</th>
+                <th style="padding: 8px;">Type</th>
+                <th style="padding: 8px;">Invoice</th>
+                <th style="padding: 8px;">PNR</th>
+                <th style="padding: 8px;">Booking ID</th>
+                <th style="padding: 8px;">Pax Name</th>
+                <th style="padding: 8px;">Agent</th>
+                <th style="padding: 8px;">Supplier</th>
+                <th style="padding: 8px;">Base Fare</th>
+                <th style="padding: 8px;">Taxes</th>
+                <th style="padding: 8px;">Receivable</th>
+                <th style="padding: 8px;">Payable</th>
+                <th style="padding: 8px;">Profit/Loss</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in qs %}
+                <tr>
+                    <td style="padding: 8px; text-align: center;">{{ forloop.counter }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.invoice_date }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.service_type }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.document_no }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.pnr }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.id }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.first_name }} {{ i.last_name }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.customer }}</td>
+                    <td style="padding: 8px; text-align: center;">
+                        {% if i.supplier %}
+                            {{ i.supplier.supplier_name }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td style="padding: 8px; text-align: center;">{{ i.equivalent_base_fare|default:"0" }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.tax_amount|default:"0" }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.total_customer_pkr|default:"0" }}</td>
+                    <td style="padding: 8px; text-align: center;">{{ i.total_supplier_pkr|default:"0" }}</td>
+                    <td style="padding: 8px; text-align: center;">
+                        {% with i.total_customer_pkr|default:0 as rec %}
+                            {% with i.total_supplier_pkr|default:0 as pay %}
+                                {{ rec|floatformat:2|add:"-"|add:pay|floatformat:2 }}
+                            {% endwith %}
+                        {% endwith %}
+                    </td>
+                </tr>
+            {% endfor %}
+            <tr style="background-color: #e0e0e0; font-weight: bold;">
+                <td style="padding: 8px; text-align: right;" colspan="10">Total</td>
+                <td style="padding: 8px; text-align: center;">{{ total_tax|floatformat:2 }}</td>
+                <td style="padding: 8px; text-align: center;">{{ total_rec|floatformat:2 }}</td>
+                <td style="padding: 8px; text-align: center;">{{ total_pay|floatformat:2 }}</td>
+                <td style="padding: 8px; text-align: center;">{{ total_prof|floatformat:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+{% else %}
+    <p style="text-align: center;">No data found. Try adjusting your filters.</p>
+{% endif %}
+
+{% endblock %}

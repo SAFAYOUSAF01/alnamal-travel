@@ -1,0 +1,484 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.home-container {
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Top Blue Bar */
+.top-bar {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 18px;
+    padding-left: 50px;
+}
+
+.top-bar a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    margin: 5px 10px;
+}
+
+.top-bar .icon {
+    margin-right: 8px;
+    font-size: 20px;
+}
+
+/* Main Header */
+.main-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  flex-wrap: nowrap; /* Prevent wrapping */
+  font-size: 18px;
+  gap: 20px;
+}
+.logo img {
+  width: 200px; 
+}
+.header-contact{
+  display: flex;
+  gap: 40px;
+  font-size: 20px;
+  flex-shrink: 1;
+  justify-content: center; 
+}
+.header-contact a {
+  color: #e3dada;
+  text-decoration: none;
+  align-items: center;
+}
+.header-contact.icon {
+  margin-right: 8px; 
+  font-size: 22px; 
+}
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.login-btn,
+.signup-btn {
+  background-color: #112f4c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  min-width: 130px;
+  justify-content: center;
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+  background-color: #0d243a;
+  transform: translateY(-2px);
+}
+
+.btn-text {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.side-menu-wrapper {
+  padding: 10px;
+  display: flex;
+  justify-content: flex-start; 
+  align-items: flex-start; 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+}
+
+
+/* Responsive Layout for Small Screens */
+@media (max-width: 768px) {
+  .main-header {
+      flex-wrap: wrap; /* Allow wrapping on smaller screens */
+      justify-content: center; /* Center align items */
+      text-align: center; /* Center text */
+  }
+
+  .logo, .contact-info, .auth-buttons {
+      width: 100%;
+      justify-content: center;
+      margin: 10px 0;
+  }
+
+  .contact-info {
+      gap: 20px;
+      flex-direction: column; /* Stack contact info vertically on small screens */
+  }
+
+  .auth-buttons {
+      justify-content: center;
+  }
+}
+
+.logo-text-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    padding: 40px 80px; 
+    background-color: #f9f9f9; 
+}
+
+.logo-text-container .logo-div {
+    flex: 1;
+    max-width: 557px; 
+}
+
+.logo-text-container .text-div {
+    flex: 2;
+    padding-left: 40px; 
+}
+
+.logo-text-container h2 {
+    font-size: 36px; 
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px; 
+}
+.logo-text-container p {
+    font-size: 18px;
+    line-height: 1.8; 
+    color: #555;
+}
+.logo-text-container img {
+    width: 100%; 
+    max-width: 557px; 
+    height: auto;
+}
+@media (max-width: 768px) {
+    .logo-text-container {
+        flex-direction: column; 
+        padding: 20px; 
+        text-align: center;
+    }
+
+    .logo-text-container .logo-div {
+        max-width: 100%; 
+    }
+
+    .logo-text-container .text-div {
+        padding-left: 0; 
+        max-width: 100%; 
+    }
+
+    .logo-text-container h2 {
+        font-size: 28px; 
+    }
+    .logo-text-container p {
+        font-size: 16px; 
+        line-height: 1.6; 
+    }
+}
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 1;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: -1;
+}
+.hero-section h1 {
+    font-size: 60px;
+    font-weight: bold;
+    margin-bottom: 20px; 
+}
+.hero-section p {
+    font-size: 20px;
+    max-width: 700px;
+    line-height: 1.8;
+    padding: 0 20px; 
+}
+
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 40px; 
+    }
+
+    .hero-section p {
+        font-size: 16px; 
+        padding: 0 20px;
+    }
+}
+/* Services Section Container */
+.services-container {
+    text-align: center;
+    padding: 40px;
+    background-color: #f9f9f9; /* Light background for contrast */
+  }
+  
+  /* Heading for Services */
+  .services-heading {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #333;
+  }
+  
+  /* Layout for service items */
+  .services-content {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Spacing between service cards */
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+  }
+  
+  /* Service Items */
+  .service-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    width: 250px; /* Width of service card */
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Smooth transition for hover effects */
+  }
+  
+  /* Hover Effect for Service Items */
+  .service-item:hover {
+    transform: scale(1.05); /* Slightly enlarges the card */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Adds deeper shadow */
+  }
+  
+  /* Image inside service card */
+  .service-img {
+    width: 80px; /* Adjust size as needed */
+    height: auto;
+    margin-bottom: 15px;
+  }
+  
+  /* Title inside service card */
+  .service-item h3 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  /* Description inside service card */
+  .service-item p {
+    font-size: 16px;
+    color: #555;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .services-content {
+      flex-direction: column; /* Stack items vertically for small screens */
+      align-items: center;
+    }
+  
+    .service-item {
+      width: 90%; /* Adjust width for small screens */
+    }
+  }
+  
+/* Our Partners Section */
+.partners-container {
+    text-align: center;
+    margin: 40px 0; /* Adds spacing above and below the section */
+  }
+  
+  .partners-heading {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  /* Scrolling Section */
+  .scroll-container {
+    width: 100%;
+    overflow: hidden; /* Hide overflowing images */
+    padding: 20px 0; /* Adds padding for spacing */
+    background-color: #f9f9f9;
+  }
+  
+  .scroll-content {
+    display: flex;
+    animation: scroll 20s linear infinite; /* Smooth scrolling */
+  }
+  
+  .scroll-image {
+    width: 300px; /* Image width */
+    height: 200px; /* Image height */
+    margin-right: 20px; /* Space between images */
+    object-fit: cover; /* Ensures images maintain aspect ratio */
+  }
+  
+  @keyframes scroll {
+    0% {
+      transform: translateX(0); /* Start position */
+    }
+    100% {
+      transform: translateX(-100%); /* End position for scrolling */
+    }
+  }
+ /* Footer Section */
+.footer-container {
+    background-color: #0a1d40;
+    color: #fff;
+    padding: 20px 30px; /* Reduced padding */
+  }
+  
+  /* Footer Content Layout */
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px; /* Reduced gap */
+  }
+  
+  /* Contact Us Heading */
+  .contact-heading {
+    flex: 1;
+    text-align: center;
+    margin-right: 20px;
+  }
+  
+  .contact-heading h3 {
+    font-size: 22px; /* Reduced font size */
+    font-weight: bold;
+    color: #f3efe8;
+    margin-bottom: 15px;
+  }
+  
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Adjust spacing between rows */
+    color: #ffffff; /* Text color - white */
+    font-family: 'Poppins', sans-serif; /* Font family */
+    font-size: 22px; /* Font size */
+    line-height: 1.6; /* Improves aesthetic spacing between lines */
+  }
+  
+  .contact-info p {
+    margin: 0; /* Resets default margins for paragraphs */
+  }
+  
+  .contact-info a {
+    text-decoration: none; /* Removes underline from links */
+    color: #ffffff; /* Ensures links are also white */
+  }
+  
+  .contact-info .icon {
+    margin-right: 10px; /* Adds spacing between icons and text */
+  }
+  
+  /* Partner Logos Section */
+  .partner-logos {
+    flex: 3;
+    text-align: left;
+  }
+  
+  .partner-logos h3 {
+    font-size: 22px; /* Reduced font size */
+    font-weight: bold;
+    color: #f1eee9;
+    margin-bottom: 15px;
+    align-content: center;
+  }
+  
+  .logo-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px; /* Reduced spacing between logos */
+    justify-items: center;
+    row-gap: 10px; /* Lower vertical spacing */
+  }
+  
+  .logo-image {
+    width: 60px;
+    height: 60px; /* Smaller logos */
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .logo-image:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .footer-content {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .contact-heading,
+    .contact-info,
+    .partner-logos {
+      max-width: 100%;
+      text-align: center;
+    }
+  
+    .logo-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .logo-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    .logo-image {
+      width: 80px;
+      height: 45px; /* More compact for mobile */
+    }
+  
+    .contact-info p {
+      font-size: 14px;
+    }
+  
+    .contact-heading h3,
+    .partner-logos h3 {
+      font-size: 20px;
+    }
+  }
+  

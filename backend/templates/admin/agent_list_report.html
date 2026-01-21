@@ -1,0 +1,66 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Agent List Report{% endblock %}
+
+{% block content %}
+  <h1 style="margin-bottom: 10px;">📊 Agent List Report</h1>
+
+  <form method="get" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <label for="office_type"><strong>Office Type:</strong></label>
+    <select name="office_type" id="office_type">
+      <option value="">All</option>
+      <option value="Agent" {% if office_type == "Travel Agent" %}selected{% endif %}>Travel Agent</option>
+      <option value="Consultant" {% if office_type == "Consultant" %}selected{% endif %}>Consultant</option>
+      <option value="Corporate" {% if office_type == "Corporate" %}selected{% endif %}>Corporate</option>
+    </select>
+
+    <label for="created_from"><strong>From:</strong></label>
+    <input type="date" name="created_from" id="created_from" value="{{ created_from }}">
+
+    <label for="created_to"><strong>To:</strong></label>
+    <input type="date" name="created_to" id="created_to" value="{{ created_to }}">
+    <button type="submit" class="default" style="margin-right:12px; padding:10px 18px; border:none; border-radius:6px; background-color:#f0f0f0; color:#333; font-weight:600; transition:0.1s;" onmouseover="this.style.backgroundColor='#d0d0d0';" onmouseout="this.style.backgroundColor='#f0f0f0';">Filter</button>
+    <button type="submit" name="pdf" value="1" class="default" style="margin-right:12px; padding:10px 18px; border:none; border-radius:6px; background-color:#920c0c; color:white; font-weight:600; transition:0.1s;" onmouseover="this.style.backgroundColor='#167d58';" onmouseout="this.style.backgroundColor='#0b3d2b';">Export PDF</button>
+    <input type="text" name="search" placeholder="Search…" value="{{ request.GET.search }}" style="padding:10px 16px; border:1px solid #aaa; border-radius:30px; font-size:15px; font-family:'Segoe UI', sans-serif; width:240px; background-color:#f9f9f9; color:#333; box-shadow:inset 0 1px 3px rgba(0,0,0,0.05); transition:all 0.2s ease;" onfocus="this.style.borderColor='#888'; this.style.backgroundColor='#fff'; this.style.boxShadow='0 0 4px rgba(0,0,0,0.1)';" onblur="this.style.borderColor='#aaa'; this.style.backgroundColor='#f9f9f9'; this.style.boxShadow='inset 0 1px 3px rgba(0,0,0,0.05)';"/>
+  </form>
+
+  {% if data %}
+    <table class="adminlist" style="width: 100%; border-collapse: collapse;">
+      <thead style="background-color: #f3f3f3;">
+        <tr>
+          <th>No</th>
+          <th>Office Name</th>
+          <th>Office Type</th>
+          <th>Registration Type</th>
+          <th>Country</th>
+          <th>City</th>
+          <th>Email Login</th>
+          <th>Official Email</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for obj in data %}
+          <tr class="{% cycle 'row1' 'row2' %}">
+            <td>{{ forloop.counter }}</td>
+            <td>{{ obj.office_name }}</td>
+            <td>{{ obj.office_type }}</td>
+            <td>{{ obj.registration_type }}</td>
+            <td>{{ obj.country }}</td>
+            <td>{{ obj.city }}</td>
+            <td>{{ obj.email_login }}</td>
+            <td>{{ obj.official_email }}</td>
+            <td>{{ obj.created_at|date:"Y-m-d" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    {% if office_type or created_from or created_to %}
+      <p style="color: #aa0000;">No data found for selected filters.</p>
+    {% else %}
+      <p>No data available.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

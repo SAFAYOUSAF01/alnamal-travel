@@ -1,0 +1,97 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Agent Account Statement{% endblock %}
+
+{% block content %}
+<h1 style="font-weight: bold; text-align: center; margin-bottom: 12px;">
+  Agent Account Statement – Ledger Report
+</h1>
+
+<form method="get" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 15px;">
+  <div>
+    <label><strong>Agent:</strong></label>
+    <select name="agent">
+      <option value="">All Agents</option>
+      {% for agent in agents %}
+        <option value="{{ agent.id }}" {% if selected_agent == agent.id|stringformat:"s" %}selected{% endif %}>{{ agent.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label><strong>From Date:</strong></label>
+    <input type="date" name="from_date" value="{{ from_date }}">
+  </div>
+
+  <div style="margin-bottom: 12px;">
+    <label><strong>To Date:</strong></label>
+    <input type="date" name="to_date" value="{{ to_date }}">
+  </div>
+
+  <div style="width: 100%; margin-top: 10px; margin-bottom: 12px;">
+    <label style="display: block; margin-bottom: 8px;"><strong>Options:</strong></label>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+    <label><input type="checkbox" name="add_sale_invoice" {% if options.add_sale_invoice %}checked{% endif %}> Add Sale Invoice</label>
+    <label><input type="checkbox" name="only_total" {% if options.only_total %}checked{% endif %}> Only Total</label>
+    <label><input type="checkbox" name="without_discount" {% if options.without_discount %}checked{% endif %}> Without Discount/PSF</label>
+    <label><input type="checkbox" name="full_statement" {% if options.full_statement %}checked{% endif %}> Full Statement</label>
+  </div>
+</div>
+
+  <div style="align-self: end;">
+    <button type="submit" class="default" style="margin-right:12px; padding:10px 18px; border:none; border-radius:6px; background-color:#f0f0f0; color:#333; font-weight:600; transition:0.1s;" onmouseover="this.style.backgroundColor='#d0d0d0';" onmouseout="this.style.backgroundColor='#f0f0f0';">Filter</button>
+    <button type="submit" name="pdf" value="1" class="default" style="margin-right:12px; padding:10px 18px; border:none; border-radius:6px; background-color:#920c0c; color:white; font-weight:600; transition:0.1s;" onmouseover="this.style.backgroundColor='#167d58';" onmouseout="this.style.backgroundColor='#0b3d2b';">Export PDF</button>
+    <input type="text" name="search" placeholder="Search…" value="{{ request.GET.search }}" style="padding:10px 16px; border:1px solid #aaa; border-radius:30px; font-size:15px; font-family:'Segoe UI', sans-serif; width:240px; background-color:#f9f9f9; color:#333; box-shadow:inset 0 1px 3px rgba(0,0,0,0.05); transition:all 0.2s ease;" onfocus="this.style.borderColor='#888'; this.style.backgroundColor='#fff'; this.style.boxShadow='0 0 4px rgba(0,0,0,0.1)';" onblur="this.style.borderColor='#aaa'; this.style.backgroundColor='#f9f9f9'; this.style.boxShadow='inset 0 1px 3px rgba(0,0,0,0.05)';"/>
+  </div>
+</form>
+
+{% if ledger %}
+<table class="adminlist" style="width:100%; border-collapse: collapse;">
+  <thead>
+    <tr style="background: #f0f0f0;">
+      <th>Sr No</th>
+      <th>Date</th>
+      <th>Booking ID</th>
+      <th>Invoice Number</th>
+      <th>Passenger</th>
+      <th>Ticket No</th>
+      <th>Sector</th>
+      <th>PNR</th>
+      <th>Fare</th>
+      <th>Taxes</th>
+      <th>Discount</th>
+      <th>PSF</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in ledger %}
+    <tr>
+      <td>{{ row.sr_no }}</td>
+      <td>{{ row.date }}</td>
+      <td>{{ row.booking_id }}</td>
+      <td>{{ row.invoice_number }}</td>
+      <td>{{ row.passenger }}</td>
+      <td>{{ row.ticket_no }}</td>
+      <td>{{ row.sector }}</td>
+      <td>{{ row.pnr }}</td>
+      <td>{{ row.fare|floatformat:2 }}</td>
+      <td>{{ row.taxes|floatformat:2 }}</td>
+      <td>{{ row.discount|floatformat:2 }}</td>
+      <td>{{ row.psf|floatformat:2 }}</td>
+      <td>{{ row.total|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr style="background: #d0e9c6; font-weight: bold;">
+      <td colspan="12">Total</td>
+      <td>{{ total_amount|floatformat:2 }}</td>
+    </tr>
+  </tfoot>
+</table>
+{% else %}
+<p>No data to display.</p>
+{% endif %}
+{% endblock %}

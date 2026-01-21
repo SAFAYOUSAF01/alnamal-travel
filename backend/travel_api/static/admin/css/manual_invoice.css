@@ -1,0 +1,123 @@
+/* RESET: Hide all sections by default */
+.pax-section, .segment-section, .fare-section, .pnr-section,
+.visa-section, .insurance-section, .hotel-section,
+.transfer-section, .activity-section, .general-section, .umrah-section {
+    display: none;
+    margin: 20px 0;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* SECTION TITLE (PAX, SEGMENT, FARE) */
+.pax-section > .fieldset-title,
+.segment-section > .fieldset-title,
+.fare-section > .fieldset-title {
+    background: #0d6efd !important;
+    color: white !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 15px !important;
+    margin: -18px -18px 15px -18px !important;
+    border-radius: 8px 8px 0 0 !important;
+    border-bottom: none !important;
+}
+
+/* GRID LAYOUT: Title above, Input below */
+.pax-section .form-row,
+.segment-section .form-row,
+.fare-section .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* LABEL (Title) */
+.pax-section .field-box label,
+.segment-section .field-box label,
+.fare-section .field-box label {
+    font-weight: 500;
+    color: #333;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+/* INPUT FIELDS */
+.pax-section .field-box input,
+.pax-section .field-box select,
+.segment-section .field-box input,
+.segment-section .field-box select,
+.fare-section .field-box input,
+.fare-section .field-box select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE GRID: 1 to 6 columns based on space */
+@media (min-width: 768px) {
+    .pax-section .form-row,
+    .segment-section .form-row {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    .fare-section .form-row {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+}
+
+/* PNR Section: Right aligned, no border */
+.pnr-section {
+    display: none;
+    text-align: right;
+    margin: -10px 0 20px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+.pnr-section .form-row {
+    display: inline-block;
+    width: auto;
+}
+.pnr-section .field-box {
+    display: inline-block;
+}
+.pnr-section .field-box label {
+    display: none;
+}
+.pnr-section .field-box input {
+    width: 200px;
+    display: inline-block;
+}
+
+/* TOTALS: Clean, centered, no box */
+#calc-totals {
+    margin: 30px 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+}
+#calc-totals > div:first-child {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+#calc-totals > div:not(:first-child) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#calc-totals span {
+    min-width: 80px;
+}
+#calc-totals span:nth-child(2) {
+    min-width: 20px;
+}
+#calc-customer { color: #1a73e8; font-weight: 600; text-align: right; }
+#calc-supplier { color: #d93025; font-weight: 600; text-align: right; }

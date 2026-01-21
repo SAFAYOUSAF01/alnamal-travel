@@ -1,0 +1,158 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Supplier Account Statement{% endblock %}
+
+{% block content %}
+<h1 style="font-weight: bold; margin-bottom: 10px; text-align: center;">
+     Supplier Account Statement
+</h1>
+
+<!-- FILTER FORM -->
+<form method="get" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <label><strong>Supplier:</strong></label>
+    <select name="supplier">
+        <option value="">All Suppliers</option>
+        {% for supplier in suppliers %}
+            <option value="{{ supplier.id }}" {% if supplier_id|default:'' == supplier.id|stringformat:"s" %}selected{% endif %}>{{ supplier.supplier_name }}</option>
+        {% endfor %}
+    </select>
+
+    <label><strong>From Date:</strong></label>
+    <input type="date" name="from_date" value="{{ from_date }}">
+
+    <label><strong>To Date:</strong></label>
+    <input type="date" name="to_date" value="{{ to_date }}">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <label><input type="checkbox" name="add_sale_invoice" {% if options.add_sale_invoice %}checked{% endif %}> Add Sale Invoice</label>
+        <label><input type="checkbox" name="add_payment_voucher" {% if options.add_payment_voucher %}checked{% endif %}> Add Payment Voucher</label>
+        <label><input type="checkbox" name="add_credit_note" {% if options.add_credit_note %}checked{% endif %}> Add Credit Note</label>
+        <label><input type="checkbox" name="add_opening_balance" {% if options.add_opening_balance %}checked{% endif %}> Add Opening Balance</label>
+        <label><input type="checkbox" name="supplier_all_services" {% if options.supplier_all_services %}checked{% endif %}> Supplier All Services</label>
+        <label><input type="checkbox" name="with_sar" {% if options.with_sar %}checked{% endif %}> With SAR</label>
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <button type="submit" class="default" style="margin-right:12px; padding:10px 18px; border:none; border-radius:6px; background-color:#f0f0f0; color:#333; font-weight:600; transition:0.1s;" onmouseover="this.style.backgroundColor='#d0d0d0';" onmouseout="this.style.backgroundColor='#f0f0f0';">Filter</button>
+        <button type="submit" name="pdf" value="1" class="default" style="margin-right:12px; padding:10px 18px; border:none; border-radius:6px; background-color:#920c0c; color:white; font-weight:600; transition:0.1s;" onmouseover="this.style.backgroundColor='#167d58';" onmouseout="this.style.backgroundColor='#0b3d2b';">Export PDF</button>
+        <input type="text" name="search" placeholder="Search…" value="{{ request.GET.search }}" style="padding:10px 16px; border:1px solid #aaa; border-radius:30px; font-size:15px; font-family:'Segoe UI', sans-serif; width:240px; background-color:#f9f9f9; color:#333; box-shadow:inset 0 1px 3px rgba(0,0,0,0.05); transition:all 0.2s ease;" onfocus="this.style.borderColor='#888'; this.style.backgroundColor='#fff'; this.style.boxShadow='0 0 4px rgba(0,0,0,0.1)';" onblur="this.style.borderColor='#aaa'; this.style.backgroundColor='#f9f9f9'; this.style.boxShadow='inset 0 1px 3px rgba(0,0,0,0.05)';"/>
+    </div>
+
+</form>
+
+<hr>
+
+<!-- 📄 TICKET BOOKINGS -->
+{% if ticket_data %}
+<h2 style="text-align: center;"> Ticket Bookings</h2>
+<table class="adminlist" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Date</th>
+            <th>Booking ID</th>
+            <th>Agent Name</th>
+            <th>Invoice</th>
+            <th>Passenger</th>
+            <th>Ticket No</th>
+            <th>Sector</th>
+            <th>PNR</th>
+            <th>Fare</th>
+            <th>Taxes</th>
+            <th>Discount</th>
+            <th>PSF</th>
+            <th>Total Voucher</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in ticket_data %}
+        <tr>
+            <td>{{ row.sno }}</td>
+            <td>{{ row.date|date:"d-M-Y" }}</td>
+            <td>{{ row.booking_id }}</td>
+            <td>{{ row.agent_name }}</td>
+            <td>{{ row.invoice }}</td>
+            <td>{{ row.passenger }}</td>
+            <td>{{ row.ticket_no }}</td>
+            <td>{{ row.sector }}</td>
+            <td>{{ row.pnr }}</td>
+            <td>{{ row.fare|floatformat:2 }}</td>
+            <td>{{ row.taxes|floatformat:2 }}</td>
+            <td>{{ row.discount|floatformat:2 }}</td>
+            <td>{{ row.psf|floatformat:2 }}</td>
+            <td>{{ row.voucher|floatformat:2 }}</td>
+            <td>{{ row.total|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="font-weight: bold; background-color: #f0f0f0;">
+            <td colspan="9">Total</td>
+            <td>{{ totals.fare|floatformat:2 }}</td>
+            <td>{{ totals.taxes|floatformat:2 }}</td>
+            <td>{{ totals.discount|floatformat:2 }}</td>
+            <td>{{ totals.psf|floatformat:2 }}</td>
+            <td>{{ totals.voucher|floatformat:2 }}</td>
+            <td>{{ totals.total|floatformat:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endif %}
+
+<!-- 💳 PAYMENT VOUCHERS -->
+{% if vouchers %}
+<h2 style="text-align: center;"> Payment Vouchers</h2>
+<table class="adminlist" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Voucher Number</th>
+            <th>Cheque No</th>
+            <th>Description</th>
+            <th>Payment Ref</th>
+            <th>DR</th>
+            <th>CR</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for v in vouchers %}
+        <tr>
+            <td>{{ v.voucher_date|date:"d-M-Y" }}</td>
+            <td>{{ v.account_no_or_description }}</td>
+            <td>{{ v.payment_method|default:"-" }}</td>
+            <td>{{ v.description|truncatechars:40 }}</td>
+            <td>{{ v.bank_receipt_no|default:"-" }}</td>
+            <td>{{ v.debitor|floatformat:2 }}</td>
+            <td>{{ v.creditor|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="font-weight: bold; background-color: #f0f8ff;">
+            <td colspan="5">Total</td>
+            <td>{{ total_dr|floatformat:2 }}</td>
+            <td>{{ total_cr|floatformat:2 }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endif %}
+
+<!-- 📊 SUMMARY -->
+<h2 style="text-align: center;"> Summary & Closing Balance</h2>
+<div style="display: flex; justify-content: center; margin-top: 20px;">
+    <table style="font-size: 14px; border-collapse: collapse; min-width: 400px;">
+        <tr><td><strong>Total BF (Sale):</strong></td><td>{{ totals.voucher|floatformat:2 }}</td></tr>
+        <tr><td><strong>Total BF (Refund):</strong></td><td>0.00</td></tr>
+        <tr><td><strong>Net:</strong></td><td>{{ net_amount|floatformat:2 }}</td></tr>
+        <tr><td><strong>Total Gross (Sale):</strong></td><td>{{ totals.total|floatformat:2 }}</td></tr>
+        <tr><td><strong>Total Gross (Refund):</strong></td><td>0.00</td></tr>
+        <tr><td><strong>Total Gross Net:</strong></td><td>{{ totals.total|floatformat:2 }}</td></tr>
+        <tr><td><strong>Opening Balance:</strong></td><td>{{ opening_balance|floatformat:2 }}</td></tr>
+        <tr><td><strong>Add Sale Invoices:</strong></td><td>{{ totals.voucher|floatformat:2 }}</td></tr>
+        <tr><td><strong>Less Refund Invoices:</strong></td><td>0.00</td></tr>
+        <tr><td><strong>Less PV:</strong></td><td>{{ total_cr|floatformat:2 }}</td></tr>
+        <tr><td><strong>Other Voucher:</strong></td><td>0.00</td></tr>
+        <tr><td><strong>Statement Closing Balance:</strong></td><td>{{ closing_balance|floatformat:2 }}</td></tr>
+        <tr><td><strong>Verified Closing Balance:</strong></td><td>{{ closing_balance|floatformat:2 }}</td></tr>
+    </table>
+</div>
+
+{% endblock %}

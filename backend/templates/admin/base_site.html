@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block branding %}
+    <h1 id="site-name">
+        <a href="{% url 'admin:index' %}">
+            <img src="{% static 'images/logo_left.png' %}" alt="Alnamal Logo" height="90px" />
+        </a>
+        {{ site_header }}
+    </h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

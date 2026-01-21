@@ -1,0 +1,92 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Daily Sale Report{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center; margin-bottom: 20px; font-weight: bold; font-size: 28px; font-family: 'Segoe UI', sans-serif; color: #2c3e50;">
+    Daily Sale Report ({{ service_type|default:"All" }})
+</h1>
+
+<form method="get" style="margin-bottom: 30px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; max-width: 900px; margin-left: auto; margin-right: auto;">
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>From Date:</strong></label>
+        <input type="date" name="from_date" value="{{ from_date }}" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>To Date:</strong></label>
+        <input type="date" name="to_date" value="{{ to_date }}" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <label><strong>Service Type:</strong></label>
+        <select name="service_type" style="padding: 7px; border: 1px solid #ccc; border-radius: 6px;">
+            <option value="">All</option>
+            {% for svc_type in service_data.keys %}
+                <option value="{{ svc_type }}" {% if service_type == svc_type %}selected{% endif %}>{{ svc_type }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div style="display: flex; align-items: center; gap: 5px;">
+        <input type="text" name="search" placeholder="Search..." value="{{ search_query }}" style="padding: 7px 10px; border: 1px solid #ccc; border-radius: 6px;">
+        <button type="submit" class="default" style="padding: 10px 18px; border: none; border-radius: 6px; background-color: #f0f0f0; color: #333; font-weight: 600;">Filter</button>
+        <button type="submit" name="pdf" value="1" class="default" style="padding: 10px 18px; border: none; border-radius: 6px; background-color: #920c0c; color: white; font-weight: 600;">Export PDF</button>
+    </div>
+</form>
+
+<hr>
+
+{% for svc_type, data in service_data.items %}
+    {% if data.rows or not service_type or service_type == svc_type %}
+        <h3 style="margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center;">{{ svc_type }} Booking</h3>
+        <table class="adminlist" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+            <thead>
+                <tr style="background-color: #2c3e50; color: white;">
+                    {% for header in data.headers %}
+                        <th style="padding: 8px;">{{ header }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% if data.rows %}
+                    {% for row in data.rows %}
+                        <tr>
+                            {% for value in row.values %}
+                                <td style="padding: 8px; text-align: center;">{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                    <tr style="background-color: #e0e0e0; font-weight: bold;">
+                        <td style="padding: 8px; text-align: right;" colspan="{{ data.headers|length|add:-3 }}">Total</td>
+                        <td style="padding: 8px; text-align: center;">{{ data.totals.total_rec|floatformat:2 }}</td>
+                        <td style="padding: 8px; text-align: center;">{{ data.totals.total_pay|floatformat:2 }}</td>
+                        <td style="padding: 8px; text-align: center;">{{ data.totals.total_profit|floatformat:2 }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="{{ data.headers|length }}" style="padding: 8px; text-align: center;">No data available</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    {% endif %}
+{% empty %}
+    <p style="text-align: center;">No data found. Try adjusting your filters.</p>
+{% endfor %}
+
+<h3 style="margin-top: 30px; font-size: 18px; font-weight: bold; text-align: center;">Grand Totals</h3>
+<table style="width: 30%; border-collapse: collapse; margin: 10px auto;">
+    <tr style="background-color: #e0e0e0; font-weight: bold;">
+        <td style="padding: 8px; text-align: right;">Total Receivable</td>
+        <td style="padding: 8px; text-align: center;">{{ totals.grand_rec|floatformat:2 }}</td>
+    </tr>
+    <tr style="background-color: #e0e0e0; font-weight: bold;">
+        <td style="padding: 8px; text-align: right;">Total Payable</td>
+        <td style="padding: 8px; text-align: center;">{{ totals.grand_pay|floatformat:2 }}</td>
+    </tr>
+    <tr style="background-color: #e0e0e0; font-weight: bold;">
+        <td style="padding: 8px; text-align: right;">Total Profit</td>
+        <td style="padding: 8px; text-align: center;">{{ totals.grand_profit|floatformat:2 }}</td>
+    </tr>
+</table>
+
+{% endblock %}

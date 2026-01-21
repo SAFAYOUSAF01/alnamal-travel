@@ -1,0 +1,100 @@
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px; 
+  height: 100vh;
+  background-color: #173647;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.side-menu.closed {
+  transform: translateX(-100%);
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.menu-toggle {
+  top: 20px;
+  left: 20px;
+  background: none; 
+  color: #e7edf0;
+  border: none;
+  z-index: 1100;
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.portal-name {
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Menu List */
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+}
+
+.menu-list li {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.menu-list li span {
+  margin-left: 10px;
+}
+
+.menu-list li:hover {
+  background-color: #1f4d64;
+}
+
+/* Icon Styling */
+.icon {
+  font-size: 20px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .side-menu {
+    width: 200px;
+  }
+
+  .portal-name {
+    font-size: 14px;
+  }
+
+  .icon {
+    font-size: 18px;
+  }
+
+  .menu-list li {
+    padding: 12px 16px;
+  }
+}
